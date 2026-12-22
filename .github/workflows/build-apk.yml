@@ -1,0 +1,46 @@
+
+name: Build APK
+ 
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+ 
+      # debug.keystore e' escluso dal repo (.gitignore) ma il progetto lo richiede.
+      # La cache conserva la stessa firma tra una build e l'altra.
+      - name: Recupera il keystore di debug
+        uses: actions/cache@v4
+        with:
+          path: debug.keystore
+          key: debug-keystore-v1
+ 
+      - name: Crea il keystore se manca
+        run: |
+          [ -f debug.keystore ] || keytool -genkeypair -keystore debug.keystore \
+            -storepass android -keypass android -alias androiddebugkey \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+ 
+      - name: Compila
+        run: ./gradlew :app:assembleDebug --stacktrace
+ 
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Leggio-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+ 
