@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report QA — App Leggio (Materiale H)</title>
+  <style>
+    :root {
+      --blu-ardesia: #1F3A52;
+      --blu-ardesia-deep: #152839;
+      --terracotta: #B85D38;
+      --terracotta-soft: #F6E3DA;
+      --avorio: #F8F5EF;
+      --carta: #FFFDF9;
+      --bordo: #E2D8C7;
+      --testo: #1F2937;
+      --testo-secondario: #55606E;
+      --pass-bg: #E0F2E9;
+      --pass-fg: #1E5A3E;
+      --pass-border: #9FD0B7;
+      --fail-bg: #FDE8E8;
+      --fail-fg: #9B1C1C;
+      --fail-border: #F5B5B5;
+      --info-bg: #E6EDF3;
+      --info-fg: #1F3A52;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--avorio);
+      color: var(--testo);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    header.report-header {
+      background: linear-gradient(135deg, var(--blu-ardesia) 0%, var(--blu-ardesia-deep) 100%);
+      color: var(--avorio);
+      padding: 28px 32px;
+      border-radius: 18px;
+      border-bottom: 5px solid var(--terracotta);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      box-shadow: 0 8px 24px rgba(31, 58, 82, 0.14);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #D5A96A;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--avorio);
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: rgba(248, 245, 239, 0.86);
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 13px;
+      color: rgba(248, 245, 239, 0.9);
+      line-height: 1.6;
+    }
+
+    .header-meta strong {
+      color: #FFFFFF;
+    }
+
+    .print-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin: 16px 0 8px;
+    }
+
+    .btn-print {
+      background-color: var(--terracotta);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-print:hover {
+      opacity: 0.9;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 14px 0 24px;
+    }
+
+    .summary-card {
+      background-color: var(--carta);
+      border: 1px solid var(--bordo);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .summary-card.accent {
+      border-top: 4px solid var(--terracotta);
+    }
+
+    .summary-card.slate {
+      border-top: 4px solid var(--blu-ardesia);
+    }
+
+    .summary-card.green {
+      border-top: 4px solid var(--pass-fg);
+    }
+
+    .summary-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--testo-secondario);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--blu-ardesia);
+      line-height: 1.1;
+    }
+
+    .summary-card.green .summary-value {
+      color: var(--pass-fg);
+    }
+
+    .summary-card.accent .summary-value {
+      color: var(--terracotta);
+    }
+
+    .summary-note {
+      font-size: 12px;
+      color: var(--testo-secondario);
+      margin-top: 4px;
+    }
+
+    .table-wrapper {
+      background-color: var(--carta);
+      border: 1px solid var(--bordo);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(31, 58, 82, 0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      background-color: var(--blu-ardesia);
+      color: var(--avorio);
+      font-weight: 600;
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 3px solid var(--terracotta);
+      vertical-align: bottom;
+    }
+
+    tbody td {
+      padding: 14px;
+      border-bottom: 1px solid var(--bordo);
+      vertical-align: top;
+      color: var(--testo);
+    }
+
+    tbody tr:nth-child(even) td {
+      background-color: rgba(248, 245, 239, 0.55);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-num {
+      width: 62px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--blu-ardesia);
+    }
+
+    .col-condition {
+      width: 17%;
+      font-weight: 600;
+      color: var(--blu-ardesia);
+    }
+
+    .col-expected {
+      width: 19%;
+    }
+
+    .col-observed {
+      width: 28%;
+    }
+
+    .col-status {
+      width: 96px;
+      text-align: center;
+    }
+
+    .col-fix {
+      width: 20%;
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .badge-pass {
+      background-color: var(--pass-bg);
+      color: var(--pass-fg);
+      border-color: var(--pass-border);
+    }
+
+    .badge-fail {
+      background-color: var(--fail-bg);
+      color: var(--fail-fg);
+      border-color: var(--fail-border);
+    }
+
+    .badge-sub {
+      display: block;
+      margin-top: 5px;
+      font-size: 10.5px;
+      color: var(--testo-secondario);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      background-color: var(--info-bg);
+      color: var(--info-fg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .quote {
+      display: block;
+      margin-top: 6px;
+      padding: 8px 10px;
+      background-color: var(--avorio);
+      border-left: 3px solid var(--terracotta);
+      border-radius: 0 6px 6px 0;
+      font-size: 12.5px;
+      font-style: italic;
+      color: var(--testo);
+    }
+
+    .notes-card {
+      margin-top: 26px;
+      background-color: var(--carta);
+      border: 1px solid var(--bordo);
+      border-left: 5px solid var(--terracotta);
+      border-radius: 14px;
+      padding: 20px 24px;
+    }
+
+    .notes-card h2 {
+      margin: 0 0 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      color: var(--blu-ardesia);
+    }
+
+    .notes-card ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .notes-card li {
+      margin-bottom: 8px;
+      font-size: 13.5px;
+      color: var(--testo);
+    }
+
+    .notes-card .tech-note {
+      margin-top: 14px;
+      padding: 11px 14px;
+      background-color: var(--terracotta-soft);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: #6B2F18;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--bordo);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--testo-secondario);
+    }
+
+    @media (max-width: 820px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .header-meta {
+        text-align: left;
+      }
+      .table-wrapper {
+        overflow-x: auto;
+      }
+      table {
+        min-width: 780px;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background-color: #FFFFFF;
+      }
+      .page {
+        max-width: 100%;
+        padding: 0;
+      }
+      .print-bar {
+        display: none;
+      }
+      header.report-header {
+        box-shadow: none;
+        border-radius: 10px;
+        padding: 20px 24px;
+      }
+      .table-wrapper {
+        box-shadow: none;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+      .notes-card {
+        page-break-inside: avoid;
+      }
+      @page {
+        size: A4 landscape;
+        margin: 12mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="report-header">
+      <div>
+        <div class="eyebrow">Coro Voci di Ponente (2002–2027) · Controllo Qualità</div>
+        <h1>Report QA — App Leggio (Materiale H)</h1>
+        <p class="subtitle">Verifica funzionale della logica di calendario, conto alla rovescia, filtri per sezione, persistenza locale e messaggio di assenza.</p>
+      </div>
+      <div class="header-meta">
+        <div><strong>Data del report:</strong> 22 dicembre 2026</div>
+        <div><strong>Piattaforma verificata:</strong> Android (Kotlin / Jetpack Compose)</div>
+        <div><strong>Suite automatica:</strong> <code>LeggioQaTest</code> (Robolectric, API 36)</div>
+      </div>
+    </header>
+
+    <div class="print-bar">
+      <button class="btn-print" onclick="window.print()">Stampa / Salva come PDF</button>
+    </div>
+
+    <section class="summary-grid" aria-label="Riepilogo esiti">
+      <div class="summary-card slate">
+        <div class="summary-label">Test eseguiti</div>
+        <div class="summary-value">7 / 7</div>
+        <div class="summary-note">Tutti i casi richiesti + edge case ore 22:00</div>
+      </div>
+      <div class="summary-card green">
+        <div class="summary-label">Esito finale</div>
+        <div class="summary-value">7 PASS</div>
+        <div class="summary-note">0 FAIL residui · Build debug verde</div>
+      </div>
+      <div class="summary-card accent">
+        <div class="summary-label">Correzioni applicate</div>
+        <div class="summary-value">1</div>
+        <div class="summary-note">Testo esplicito «Mancano N giorni» nel hero</div>
+      </div>
+      <div class="summary-card slate">
+        <div class="summary-label">Interfaccia principale</div>
+        <div class="summary-value">Pulita</div>
+        <div class="summary-note">Nessuna etichetta «test/prototipo»</div>
+      </div>
+    </section>
+
+    <section class="table-wrapper" aria-label="Tabella riepilogativa test QA">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-num">N° Test</th>
+            <th class="col-condition">Data / Condizione impostata</th>
+            <th class="col-expected">Comportamento atteso</th>
+            <th class="col-observed">Comportamento osservato nel codice</th>
+            <th class="col-status">Esito</th>
+            <th class="col-fix">Correzione applicata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="col-num">1</td>
+            <td class="col-condition">Mercoledì 7 aprile 2027<br /><span style="font-weight:400; font-size:12px; color:#55606E;">(ora predefinita 18:00; verificato anche edge case 22:00)</span></td>
+            <td class="col-expected">«Mancano 45 giorni»; prossima prova martedì 13 aprile 2027.</td>
+            <td class="col-observed">
+              Con fuso <code>Europe/Rome</code>, tra il 7 aprile 2027 ore 18:00 e il 22 maggio 2027 ore 21:00 intercorrono esattamente <strong>45 giorni e 3 ore</strong>. La prima prova futura è <code>reh_2027_04_13</code> (<strong>martedì 13 aprile 2027</strong>, 21:00–23:00, Sala parrocchiale).
+              <br /><br />
+              <em>Rilievo QA iniziale:</em> la card hero mostrava i riquadri numerici (<code>45</code> / <code>GIORNI</code>, <code>03</code> / <code>ORE</code>, …) ma non la frase esplicita «Mancano 45 giorni».
+              <br /><em>Nota edge case:</em> alle ore 22:00 del 7 aprile la divisione per ore intere restituisce <code>44g 23h</code> (comportamento matematicamente coerente con l’orario di inizio delle 21:00).
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+              <span class="badge-sub">dopo fix UI</span>
+            </td>
+            <td class="col-fix">
+              Aggiunte le stringhe italiane in <code>strings.xml</code> (<code>countdown_summary_plural</code>, <code>singular</code>, <code>today</code>) e inserita in <code>CountdownHeroContent</code> (<code>RehearsalsScreen.kt</code>) la riga esplicita <strong>«Mancano 45 giorni»</strong> (o «Manca 1 giorno» / «È il giorno del concerto»). Nessun’altra modifica alla logica.
+            </td>
+          </tr>
+          <tr>
+            <td class="col-num">2</td>
+            <td class="col-condition">Mercoledì 12 maggio 2027<br /><span style="font-weight:400; font-size:12px; color:#55606E;">(ore 18:00)</span></td>
+            <td class="col-expected">Prossima prova <strong>sabato 15 maggio</strong>, non martedì 18 maggio.</td>
+            <td class="col-observed">
+              In <code>ChoirData.schedule</code> l’elenco è ordinato cronologicamente con <code>reh_2027_05_15</code> (<em>Prova straordinaria</em>, sabato 15 maggio 2027, 15:00–18:00, Sala parrocchiale) prima di <code>reh_2027_05_18</code>. <code>nextRehearsalOrEvent</code> restituisce correttamente <strong>sabato 15 maggio 2027</strong>.
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+            </td>
+            <td class="col-fix">Nessuna correzione necessaria.</td>
+          </tr>
+          <tr>
+            <td class="col-num">3</td>
+            <td class="col-condition">Data qualsiasi; sezione <strong>Tenori</strong>, poi cambio a <strong>Soprani</strong></td>
+            <td class="col-expected">«Ma se ghe penso» compare per i Tenori e sparisce per i Soprani.</td>
+            <td class="col-observed">
+              <code>ma_se_ghe_penso</code> ha <code>sections = setOf(TENORI, BASSI)</code>. Il filtro <code>LeggioUiState.filteredRepertoire</code> restituisce <strong>9 brani</strong> per i Tenori (incluso <em>Ma se ghe penso</em>) e <strong>8 brani</strong> per i Soprani (escluso <em>Ma se ghe penso</em>).
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+            </td>
+            <td class="col-fix">Nessuna correzione necessaria.</td>
+          </tr>
+          <tr>
+            <td class="col-num">4</td>
+            <td class="col-condition">Data qualsiasi; spunta di due brani, chiusura e riapertura dell’app</td>
+            <td class="col-expected">Le spunte «studiato» risultano ancora salvate alla riapertura.</td>
+            <td class="col-observed">
+              <code>LeggioPreferences</code> salva sia la sezione selezionata sia l’insieme degli ID studiati per sezione (copia difensiva <code>.toSet()</code>) in <code>SharedPreferences</code> (<code>leggio_voci_di_ponente_prefs</code>, equivalente Android nativo di <code>localStorage</code>). Ricreando una nuova istanza di <code>LeggioPreferences</code> sullo stesso <code>Context</code>, sezione <code>CONTRALTI</code> e brani <code>[ave_verum, locus_iste]</code> vengono ricaricati correttamente.
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+            </td>
+            <td class="col-fix">Nessuna correzione necessaria.</td>
+          </tr>
+          <tr>
+            <td class="col-num">5</td>
+            <td class="col-condition">Sabato 22 maggio 2027, ore 22:00</td>
+            <td class="col-expected">Mostra «Il concerto è in corso» o simile; mai un conto alla rovescia negativo.</td>
+            <td class="col-observed">
+              Poiché <code>22 mag 21:00 &le; ora &lt; 23 mag 00:00</code>, <code>concertStatus</code> restituisce <code>ConcertStatus.InProgress</code>. La hero mostra <strong>«Il concerto è in corso»</strong>, mentre <code>nextRehearsalOrEvent</code> e <code>nextAbsenceTarget</code> sono <code>null</code>. Inoltre <code>computeCountdown</code> applica <code>.coerceAtLeast(0L)</code>, rendendo impossibile qualsiasi valore negativo.
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+            </td>
+            <td class="col-fix">Nessuna correzione necessaria.</td>
+          </tr>
+          <tr>
+            <td class="col-num">6</td>
+            <td class="col-condition">Domenica 23 maggio 2027<br /><span style="font-weight:400; font-size:12px; color:#55606E;">(ore 10:00)</span></td>
+            <td class="col-expected">Messaggio di ringraziamento, nessuna «prossima prova».</td>
+            <td class="col-observed">
+              Poiché <code>ora &ge; 23 mag 2027 00:00</code>, <code>concertStatus</code> restituisce <code>ConcertStatus.Finished</code>. La UI mostra la card celebrativa <strong>«Grazie per aver cantato insieme»</strong> e il riquadro <em>«Non ci sono prossime prove in calendario.»</em>. Sia <code>nextRehearsalOrEvent</code> sia <code>nextAbsenceTarget</code> restituiscono <code>null</code> (pulsante «Non vengo» nascosto).
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+            </td>
+            <td class="col-fix">Nessuna correzione necessaria.</td>
+          </tr>
+          <tr>
+            <td class="col-num">7</td>
+            <td class="col-condition">Venerdì 30 aprile 2027<br /><span style="font-weight:400; font-size:12px; color:#55606E;">(ore 18:00; sezione Soprani)</span></td>
+            <td class="col-expected">«Non vengo» prepara un messaggio indirizzato a Elena con data <strong>martedì 4 maggio</strong>.</td>
+            <td class="col-observed">
+              <code>nextAbsenceTarget</code> seleziona correttamente <code>reh_2027_05_04</code>. Il testo generato da <code>R.string.absence_message_template</code> è:
+              <span class="quote">«Ciao Elena, ti avviso che purtroppo non riuscirò a partecipare alla prova di martedì 4 maggio 2027 (21:00–23:00, Sala parrocchiale). Sezione: Soprani. A presto!»</span>
+            </td>
+            <td class="col-status">
+              <span class="badge badge-pass">PASS</span>
+            </td>
+            <td class="col-fix">Nessuna correzione necessaria.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="notes-card" aria-label="Verifiche manuali residue">
+      <h2>Nota finale — Verifiche manuali residue su dispositivo / anteprima</h2>
+      <p style="margin:0; font-size:13.5px; color:#55606E;">
+        I test automatici JVM/Robolectric coprono logica di data, filtri, risorse localizzate e rilettura di <code>SharedPreferences</code>. Restano consigliate le seguenti verifiche manuali nell’emulatore in streaming o su smartphone reale:
+      </p>
+      <ul>
+        <li><strong>Chiusura e riapertura reale dell’app (Test 4):</strong> spuntare due brani nel tab <em>Repertorio</em>, chiudere completamente l’app (rimuovendola dalle app recenti) e riaprirla per confermare visivamente la persistenza su disco in <code>SharedPreferences</code> (l’equivalente Android del <code>localStorage</code> richiesto in ambito web) e verificare la barra di avanzamento.</li>
+        <li><strong>Selettore data/ora nelle Impostazioni (Test 1):</strong> impostare manualmente <em>7 aprile 2027</em> con il <code>DatePicker</code> per confermare che venga mantenuta l’ora <code>18:00</code> e che la hero mostri contemporaneamente «Mancano 45 giorni» e il contatore «45 / 03 / 00 / 00»; verificare inoltre la resa grafica quando si cambia l’orario a <code>22:00</code> (44 giorni e 23 ore).</li>
+        <li><strong>Copia negli appunti e condivisione (Test 7):</strong> aprire il pannello «Non vengo» con data finta <em>30 aprile 2027</em>, premere <em>Copia messaggio</em> e incollare in una nota/chat per verificare l’effettivo contenuto copiato e lo Snackbar di conferma; provare opzionalmente anche il pulsante <em>Condividi</em>.</li>
+        <li><strong>Controllo visivo post-concerto e stato live (Test 5 e 6):</strong> utilizzare i preset rapidi in Impostazioni (<em>22 mag · 22:00</em> e <em>23 mag · post-concerto</em>) per verificare contrasto, leggibilità dei testi sull’illustrazione e corretta assenza della card «Prossima prova».</li>
+        <li><strong>Privacy e layout su schermo stretto:</strong> scorrere entrambe le schede su smartphone compatto per verificare assenza di nomi di coristi, numeri di telefono o registri presenze, nessun troncamento di testo e nessuna etichetta «test/prototipo» nell’interfaccia principale.</li>
+      </ul>
+      <div class="tech-note">
+        <strong>Nota tecnica:</strong> l’app è generata come progetto Android nativo (Kotlin / Jetpack Compose); la persistenza locale avviene tramite <code>SharedPreferences</code> anziché <code>localStorage</code> del browser. Le spunte <em>studiato</em> sono salvate per singola sezione vocale, così cambiando voce per consultazione non si perdono i progressi della propria sezione.
+      </div>
+    </section>
+
+    <footer>
+      <span><strong>Leggio</strong> · Coro Voci di Ponente (2002–2027)</span>
+      <span>Report generato automaticamente a seguito dell’esecuzione di <code>./gradlew :app:testDebugUnitTest --tests "com.example.LeggioQaTest"</code> e compilazione debug.</span>
+    </footer>
+  </main>
+</body>
+</html>

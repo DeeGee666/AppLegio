@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">Leggio</string>
+    <string name="choir_name">Voci di Ponente</string>
+    <string name="choir_years">2002–2027</string>
+    <string name="choir_anniversary_badge">25° anniversario</string>
+
+    <string name="nav_rehearsals">Prove</string>
+    <string name="nav_repertoire">Repertorio</string>
+
+    <string name="cd_settings">Impostazioni</string>
+    <string name="cd_change_section">Cambia sezione vocale</string>
+    <string name="cd_concert_hero">Interno della Chiesa di San Giovanni con leggii a lume di candela</string>
+    <string name="cd_concert_finale">Note dorate che salgono dal coro nella chiesa di San Giovanni</string>
+    <string name="cd_app_emblem">Emblema di Leggio</string>
+    <string name="cd_close">Chiudi</string>
+    <string name="cd_check_studied">Segna come studiato</string>
+    <string name="cd_uncheck_studied">Segna come da studiare</string>
+    <string name="cd_absence_button">Prepara messaggio di assenza per Elena</string>
+    <string name="cd_copy_message">Copia messaggio</string>
+    <string name="cd_share_message">Condividi messaggio</string>
+    <string name="cd_reset_date">Torna alla data reale</string>
+
+    <string name="welcome_title">Scegli la tua sezione</string>
+    <string name="welcome_subtitle">Personalizza il tuo leggio per il concerto dei 25 anni. Potrai cambiare voce in qualsiasi momento.</string>
+    <string name="section_sheet_title">Sezione vocale</string>
+    <string name="section_sheet_subtitle">Il repertorio mostra solo i brani della sezione selezionata.</string>
+    <string name="section_saved_feedback">Sezione impostata: %1$s</string>
+
+    <string name="countdown_label">CONTO ALLA ROVESCIA</string>
+    <string name="concert_title">Concerto del 25°</string>
+    <string name="concert_date_place">Sabato 22 maggio 2027 · ore 21:00\nChiesa di San Giovanni</string>
+    <string name="countdown_days">giorni</string>
+    <string name="countdown_hours">ore</string>
+    <string name="countdown_minutes">min</string>
+    <string name="countdown_seconds">sec</string>
+    <string name="countdown_summary_plural">Mancano %1$d giorni</string>
+    <string name="countdown_summary_singular">Manca 1 giorno</string>
+    <string name="countdown_summary_today">È il giorno del concerto</string>
+
+    <string name="concert_live_badge">IN CORSO</string>
+    <string name="concert_live_title">Il concerto è in corso</string>
+    <string name="concert_live_subtitle">Sabato 22 maggio 2027 · Chiesa di San Giovanni.\nBuona musica insieme al Cor Albada!</string>
+
+    <string name="concert_over_badge">GRAZIE</string>
+    <string name="concert_over_title">Grazie per aver cantato insieme</string>
+    <string name="concert_over_subtitle">Venticinque anni di Voci di Ponente (2002–2027) culminati nel concerto di sabato 22 maggio 2027 nella Chiesa di San Giovanni.</string>
+    <string name="concert_over_no_rehearsal">Non ci sono prossime prove in calendario.</string>
+
+    <string name="next_rehearsal_label">PROSSIMA PROVA</string>
+    <string name="current_rehearsal_label">PROVA IN CORSO</string>
+    <string name="next_event_concert_label">PROSSIMO APPUNTAMENTO</string>
+    <string name="absence_button_label">Non vengo</string>
+    <string name="all_rehearsals_title">Calendario prove e concerto</string>
+    <string name="all_rehearsals_subtitle">Aprile e maggio 2027</string>
+    <string name="badge_extraordinary">Straordinaria</string>
+    <string name="badge_albada">Con Cor Albada</string>
+    <string name="badge_concert">Concerto</string>
+    <string name="badge_past">Conclusa</string>
+    <string name="badge_next">Prossima</string>
+    <string name="badge_ongoing">In corso</string>
+    <string name="month_april">Aprile 2027</string>
+    <string name="month_may">Maggio 2027</string>
+
+    <string name="repertoire_title">Repertorio %1$s</string>
+    <string name="repertoire_progress">%1$d di %2$d brani studiati</string>
+    <string name="repertoire_all_done">Ottimo lavoro! Tutti i brani della tua sezione sono studiati.</string>
+    <string name="repertoire_filter_note">Visualizzi solo i brani assegnati ai %1$s.</string>
+    <string name="repertoire_studied">Studiato</string>
+    <string name="repertoire_to_study">Da studiare</string>
+    <string name="repertoire_tag_tb">Solo tenori e bassi</string>
+    <string name="repertoire_tag_soprano_solo">Solista soprano</string>
+    <string name="repertoire_tag_albada">Finale con Cor Albada</string>
+    <string name="repertoire_tag_all">Tutti</string>
+
+    <string name="absence_sheet_title">Avviso per Elena</string>
+    <string name="absence_sheet_subtitle">Messaggio pronto da copiare per la prossima prova in calendario.</string>
+    <string name="absence_copy_button">Copia messaggio</string>
+    <string name="absence_copied_button">Messaggio copiato!</string>
+    <string name="absence_share_button">Condividi</string>
+    <string name="absence_snackbar_copied">Messaggio per Elena copiato negli appunti</string>
+    <string name="absence_message_template">Ciao Elena, ti avviso che purtroppo non riuscirò a partecipare alla prova di %1$s (%2$s, %3$s). Sezione: %4$s. A presto!</string>
+    <string name="absence_message_concert_template">Ciao Elena, ti avviso con urgenza in merito al concerto di %1$s (%2$s, %3$s). Sezione: %4$s. Ci sentiamo presto!</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_section_voice">Sezione vocale attuale</string>
+    <string name="settings_fake_date_title">Data finta di sistema</string>
+    <string name="settings_fake_date_desc">Simula una data e un\'ora per verificare conto alla rovescia, prove e stati post-concerto senza modificare i dati reali.</string>
+    <string name="settings_fake_date_toggle">Attiva data simulata</string>
+    <string name="settings_pick_date">Scegli data</string>
+    <string name="settings_pick_time">Scegli ora</string>
+    <string name="settings_presets_label">Scenari rapidi</string>
+    <string name="settings_reset_real_time">Torna alla data reale</string>
+    <string name="settings_done">Fatto</string>
+    <string name="settings_cancel">Annulla</string>
+    <string name="settings_confirm">Conferma</string>
+    <string name="banner_fake_date">Data simulata: %1$s</string>
+    <string name="banner_fake_date_action">Modifica</string>
+</resources>

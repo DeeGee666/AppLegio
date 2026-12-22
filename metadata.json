@@ -1,0 +1,6 @@
+{
+  "name": "Leggio",
+  "description": "App per i coristi del coro Voci di Ponente (2002–2027): conto alla rovescia, prove, repertorio per sezione e avviso assenza.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
